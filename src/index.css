@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Beautiful premium high-contrast light theme */
+  --color-white: #ffffff;              /* True white background for cards */
+  --color-neutral-50: #fafafa;          /* Soft block background */
+  --color-neutral-100: #f1f5f9;         /* Main application canvas bg */
+  --color-neutral-150: #f1f5f9;         /* Deep container backgrounds */
+  --color-neutral-200: #e2e8f0;         /* Standard borders */
+  --color-neutral-250: #cbd5e1;         /* Medium borders */
+  --color-neutral-300: #cbd5e1;         /* Accent rules */
+  --color-neutral-350: #94a3b8;         /* Muted elements */
+  --color-neutral-400: #64748b;         /* Slate-500 gray */
+  --color-neutral-450: #475569;         /* Slate-600 gray */
+  --color-neutral-500: #475569;         /* Slate-600 grays */
+  --color-neutral-600: #334155;         /* Slate-700 grays */
+  --color-neutral-750: #1e293b;         /* Slate-800 grays */
+  --color-neutral-700: #1e293b;         /* Slate-800 grays */
+  --color-neutral-800: #0f172a;         /* Carbon dark text */
+  --color-neutral-850: #0a0f1d;         /* Ultra dark text */
+  --color-neutral-900: #0f172a;         /* Carbon dark text */
+  --color-neutral-950: #020617;         /* Deepest slate 950 */
+
+  /* Standard Amber gold values */
+  --color-amber-500: #f2a900;           /* Corporate Gold */
+  --color-amber-605: #d19000;
+  --color-amber-600: #d19000;
+  --color-amber-400: #f6be33;
+  --color-amber-50: #fffdf5;
+  --color-amber-100: #fef9e6;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-800);
+    transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Transition for cards and headers so they animate smoothly too */
+  main, header, div, section, article, p, h2, h3, h4, h5, h6, table, td, th {
+    transition-property: background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+  }
+}
+
+/* Premium dynamic high-contrast dark theme overrides */
+.dark {
+  --color-white: #1e293b;              /* Dark paper card faces -> Slate 800 */
+  --color-neutral-50: #1e293b;          /* Soft block background -> Slate 800 */
+  --color-neutral-100: #0f172a;         /* Main application canvas bg -> Slate 900 */
+  --color-neutral-150: #0f172a;         /* Deep container background -> Slate 900 */
+  --color-neutral-200: #334155;         /* Standard border line -> Slate 700 */
+  --color-neutral-250: #475569;         /* Medium borders -> Slate 600 */
+  --color-neutral-300: #475569;         /* Accent rules -> Slate 600 */
+  --color-neutral-350: #64748b;         /* Muted elements -> Slate 500 */
+  --color-neutral-400: #94a3b8;         /* Dull gray descriptions -> Slate 400 */
+  --color-neutral-450: #cbd5e1;         /* Bright gray -> Slate 300 */
+  --color-neutral-500: #cbd5e1;         /* Bright gray details -> Slate 300 */
+  --color-neutral-600: #e2e8f0;         /* Highlight text -> Slate 200 */
+  --color-neutral-750: #cbd5e1;         /* Slate 200 gray */
+  --color-neutral-700: #f1f5f9;         /* Subtitles -> Slate 100 */
+  --color-neutral-800: #f8fafc;         /* High-contrast content text -> Slate 50 */
+  --color-neutral-850: #0c111a;         /* Inner midnight block background */
+  --color-neutral-900: #f8fafc;         /* High-contrast bold titles -> Pure white */
+  --color-neutral-950: #020617;         /* Deepest blacks */
+
+  color-scheme: dark;
+}
+
+@layer utilities {
+  /* Scrollbar override for clean high density terminal look */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  /* Printable page settings override for clean ID Card layout physical printing */
+  @media print {
+    body * {
+      visibility: hidden;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .printable-section, .printable-section * {
+      visibility: visible;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    #printable-id-card, #printable-id-card *,
+    #printable-gate-permit, #printable-gate-permit * {
+      visibility: visible;
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .printable-section {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+    #printable-id-card {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      border: none !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 40px !important;
+    }
+    #printable-id-card > div {
+      width: 450px !important;
+      height: 280px !important;
+      transform: scale(2.2355, 2.2857) !important; /* Scales standard 450x280px card to exactly 1006x640px print resolution */
+      transform-origin: center center !important;
+      margin: 190px 0 !important; /* Prevents overlapping on the printed page due to scaling */
+      page-break-inside: avoid !important;
+    }
+    #printable-gate-permit {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 40px;
+      margin: 0 auto !important;
+      width: 100% !important;
+      max-width: 650px !important;
+      border: 4px border-double #111111 !important;
+      box-shadow: none !important;
+      transform: scale(1.0);
+    }
+  }
+}
+
